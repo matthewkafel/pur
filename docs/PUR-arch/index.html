@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PUR PDF Viewer</title>
+    <style>
+      html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif}
+      .topbar{display:flex;align-items:center;gap:12px;padding:12px;background:#f6f6f8;border-bottom:1px solid #ddd}
+      .viewer{height:calc(100% - 64px);}
+      iframe{width:100%;height:100%;border:0}
+      .btn{padding:6px 10px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <strong>PUR — PDF Viewer</strong>
+      <span id="status">Loading…</span>
+      <div style="margin-left:auto">
+        <a id="downloadLink" class="btn" download="PUR-arch-page.pdf">Download (embedded)</a>
+      </div>
+    </div>
+    <div class="viewer">
+      <iframe id="pdfFrame" title="PUR PDF viewer"></iframe>
+    </div>
+
+    <script>
+      // Fetch base64 file, convert to Blob URL and show in iframe
+      async function loadPdf() {
+        try {
+          const res = await fetch('pur.b64');
+          if (!res.ok) throw new Error('Failed to fetch base64 file: ' + res.status);
+          const b64 = await res.text();
+          // remove whitespace/newlines
+          const cleaned = b64.replace(/\s+/g, '');
+          const byteChars = atob(cleaned);
+          const byteNumbers = new Array(byteChars.length);
+          for (let i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+          const byteArray = new Uint8Array(byteNumbers);
+          const blob = new Blob([byteArray], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          document.getElementById('pdfFrame').src = url;
+          const dl = document.getElementById('downloadLink');
+          dl.href = url;
+          document.getElementById('status').textContent = '';
+        } catch (err) {
+          document.getElementById('status').textContent = 'Error loading PDF';
+          console.error(err);
+        }
+      }
+      loadPdf();
+    </script>
+  </body>
+</html>

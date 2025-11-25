@@ -3,10 +3,10 @@
 
 <p>This page embeds the repository PDF. If your browser can't display it, use the download link below.</p>
 
-<object data="./PUR-arch-page.pdf" type="application/pdf" width="100%" height="900px">
-  <p>Your browser does not support displaying PDFs inline. <a href="./PUR-arch-page.pdf">Download the PDF</a>.</p>
-</object>
+<!-- Redirect/Link to the embedded viewer which contains the PDF bytes as base64 -->
+<meta http-equiv="refresh" content="0; url=./PUR-arch/" />
 
+If your browser doesn't auto-redirect, open the viewer: [Open PUR PDF viewer](./PUR-arch/)
 ---
 
-View the raw PDF at `./PUR-arch-page.pdf` or at `/myfile` after publishing via GitHub Pages.
+The PDF content is embedded in the viewer at `./PUR-arch/`. The original raw PDF path has been removed to avoid a direct raw download.
